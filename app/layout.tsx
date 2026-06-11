@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Fraunces, JetBrains_Mono } from 'next/font/google';
-import { Chatbot } from '@/components/chatbot';
+import { ContactPanel } from '@/components/contact-panel';
 import { SmoothScroll } from '@/components/smooth-scroll';
 import { ScrollProgress } from '@/components/scroll-progress';
 import './globals.css';
@@ -79,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll />
         <ScrollProgress />
         {children}
-        <Chatbot />
+        <ContactPanel />
       </body>
     </html>
   );
