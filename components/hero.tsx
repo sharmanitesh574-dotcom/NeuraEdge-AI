@@ -2,6 +2,7 @@ import { Reveal } from './reveal';
 import { CountUp } from './count-up';
 import { FloatingDashboard } from './floating-dashboard';
 import { CommandBar } from './command-bar';
+import { MagneticButton } from './magnetic-button';
 
 export function Hero() {
   return (
@@ -44,19 +45,17 @@ export function Hero() {
 
             <Reveal delay={0.24}>
               <div className="flex flex-wrap items-center gap-3 max-lg:justify-center">
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-ink)] px-[24px] py-3.5 text-sm font-semibold text-[var(--color-bg)] shadow-[var(--shadow-md)] transition-all hover:-translate-y-0.5 hover:bg-[var(--color-accent)]"
-                >
-                  Start a project
-                  <span aria-hidden>→</span>
-                </a>
-                <a
-                  href="#agent"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--color-line-2)] bg-[var(--color-surface)]/80 px-[22px] py-3.5 text-sm font-semibold text-[var(--color-ink)] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[var(--color-ink)]"
-                >
-                  See it think
-                </a>
+                <MagneticButton href="#contact">
+                  <span className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-ink)] px-[26px] py-3.5 text-sm font-semibold text-[var(--color-bg)] shadow-[var(--shadow-md)] transition-colors hover:bg-[var(--color-accent)]">
+                    Start a project
+                    <span aria-hidden>→</span>
+                  </span>
+                </MagneticButton>
+                <MagneticButton href="#agent" strength={0.25}>
+                  <span className="inline-flex items-center gap-2 rounded-xl border border-[var(--color-line-2)] bg-[var(--color-surface)]/80 px-[22px] py-3.5 text-sm font-semibold text-[var(--color-ink)] backdrop-blur-sm transition-colors hover:border-[var(--color-ink)]">
+                    See it think
+                  </span>
+                </MagneticButton>
               </div>
             </Reveal>
 

@@ -30,8 +30,9 @@
   --color-success: #15a06b;
   --color-magenta: #ec4899;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   --radius-sm: 8px;
@@ -50,25 +51,40 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { overflow-x: clip; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
 
 body {
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-feature-settings: 'ss01', 'cv11', 'cv09', 'cv05';
+  font-feature-settings: 'ss01', 'ss03', 'cv11';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
   text-wrap: balance;
-  font-feature-settings: 'ss01', 'cv11', 'cv09';
+  font-family: var(--font-display);
+  font-feature-settings: 'ss01', 'ss02', 'liga', 'dlig';
+  font-variation-settings: 'opsz' 144, 'SOFT' 30;
+  letter-spacing: -0.03em;
 }
 
 p { text-wrap: pretty; }
+
+.font-display {
+  font-family: var(--font-display);
+  font-feature-settings: 'ss01', 'ss02', 'liga', 'dlig';
+  font-variation-settings: 'opsz' 144, 'SOFT' 30;
+}
 
 .mono {
   font-family: var(--font-mono);
@@ -88,8 +104,9 @@ a:focus-visible, button:focus-visible {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.015em;
-  font-feature-settings: 'liga', 'dlig';
+  letter-spacing: -0.025em;
+  font-feature-settings: 'liga', 'dlig', 'ss01';
+  font-variation-settings: 'opsz' 144, 'SOFT' 100;
 }
 
 /* ===== ACCENT TEXT (static, refined) ===== */

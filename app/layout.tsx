@@ -1,21 +1,23 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
+import { Geist, Fraunces, JetBrains_Mono } from 'next/font/google';
 import { Chatbot } from '@/components/chatbot';
+import { SmoothScroll } from '@/components/smooth-scroll';
+import { ScrollProgress } from '@/components/scroll-progress';
 import './globals.css';
 
-const inter = Inter({
+const geist = Geist({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800', '900'],
-  variable: '--font-inter',
+  variable: '--font-geist',
   display: 'swap',
 });
 
-const instrumentSerif = Instrument_Serif({
+const fraunces = Fraunces({
   subsets: ['latin'],
-  weight: '400',
   style: ['normal', 'italic'],
-  variable: '--font-instrument-serif',
+  variable: '--font-fraunces',
   display: 'swap',
+  axes: ['opsz', 'SOFT'],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -70,10 +72,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${geist.variable} ${fraunces.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body>
+        <SmoothScroll />
+        <ScrollProgress />
         {children}
         <Chatbot />
       </body>
