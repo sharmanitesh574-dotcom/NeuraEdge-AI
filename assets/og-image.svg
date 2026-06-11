@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f4ec"/>
+      <stop offset="100%" stop-color="#efe9d8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff4f0a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ff4f0a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#0b0b0d" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <circle cx="950" cy="200" r="380" fill="url(#glow)"/>
+
+  <!-- Logo -->
+  <rect x="80" y="70" width="80" height="80" rx="20" fill="#0b0b0d"/>
+  <line x1="107" y1="123" x2="133" y2="97" stroke="#ff4f0a" stroke-width="5.2" stroke-linecap="round"/>
+  <circle cx="104" cy="126" r="8" fill="#ff4f0a"/>
+  <circle cx="136" cy="94" r="8" fill="#ff4f0a"/>
+  <text x="180" y="125" font-family="Inter, system-ui, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.02em" fill="#0b0b0d">Neuraedge<tspan fill="#ff4f0a">.AI</tspan></text>
+
+  <!-- Headline -->
+  <text x="80" y="320" font-family="Inter, system-ui, sans-serif" font-size="90" font-weight="900" letter-spacing="-0.045em" fill="#0b0b0d">AI-engineered tools</text>
+  <text x="80" y="420" font-family="Inter, system-ui, sans-serif" font-size="90" font-weight="900" letter-spacing="-0.045em" fill="#0b0b0d">that <tspan font-family="Instrument Serif, serif" font-style="italic" fill="#ff4f0a">kill</tspan> manual work.</text>
+
+  <!-- Sub -->
+  <text x="80" y="500" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="500" fill="#4a4a55">Dashboards · Forecasts · Ad Automation · Margin Engines · Weekly Reports</text>
+
+  <!-- Footer line -->
+  <line x1="80" y1="560" x2="1120" y2="560" stroke="#d8d2c2" stroke-width="2"/>
+  <text x="80" y="595" font-family="JetBrains Mono, monospace" font-size="18" font-weight="600" fill="#8a8a95">NEURAEDGE.AI · INDIA · SHIPPING GLOBALLY</text>
+</svg>
