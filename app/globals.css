@@ -30,9 +30,9 @@
   --color-success: #15a06b;
   --color-magenta: #ec4899;
 
-  --font-sans: 'Inter', 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
-  --font-mono: 'JetBrains Mono', 'Geist Mono', ui-monospace, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -56,10 +56,24 @@ body {
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-feature-settings: 'ss01', 'cv11', 'cv09', 'cv05';
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
-  font-feature-settings: 'ss01', 'cv11';
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+  font-feature-settings: 'ss01', 'cv11', 'cv09';
+}
+
+p { text-wrap: pretty; }
+
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: 'zero', 'ss02';
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection { background: var(--color-ink); color: var(--color-bg); }
@@ -70,8 +84,13 @@ a:focus-visible, button:focus-visible {
   border-radius: 4px;
 }
 
-.serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
-.mono { font-family: var(--font-mono); }
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  font-feature-settings: 'liga', 'dlig';
+}
 
 /* ===== ACCENT TEXT (static, refined) ===== */
 .accent-text {

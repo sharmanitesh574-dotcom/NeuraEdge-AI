@@ -25,11 +25,11 @@ export function Nav() {
           className="flex gap-0.5 rounded-full border border-[var(--color-line)] bg-[var(--color-surface)] p-1 shadow-[var(--shadow-sm)] max-md:hidden"
         >
           {[
+            ['About', '#about'],
             ['Services', '#services'],
             ['Work', '#work'],
             ['Pricing', '#pricing'],
             ['Team', '#team'],
-            ['Stack', '#stack'],
           ].map(([label, href]) => (
             <a
               key={href}

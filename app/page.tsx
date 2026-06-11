@@ -1,6 +1,7 @@
 import { Nav } from '@/components/nav';
 import { Hero } from '@/components/hero';
 import { MissionBand } from '@/components/mission-band';
+import { About } from '@/components/about';
 import { ToolGallery } from '@/components/tool-gallery';
 import { Marquee } from '@/components/marquee';
 import { Services } from '@/components/services';
@@ -21,6 +22,7 @@ export default function HomePage() {
       <main>
         <Hero />
         <MissionBand />
+        <About />
         <ToolGallery />
         <Marquee />
         <Services />
