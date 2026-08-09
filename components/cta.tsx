@@ -1,4 +1,5 @@
 import { Reveal } from './reveal';
+import { BOOK_CALL_URL, EMAIL, social } from '@/lib/site';
 
 export function CTA() {
   return (
@@ -25,24 +26,35 @@ export function CTA() {
               </p>
               <div className="flex flex-wrap justify-center gap-3">
                 <a
-                  href="mailto:neuraedge@zohomail.in"
+                  href={`mailto:${EMAIL}`}
                   className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-accent)] px-[24px] py-3.5 text-sm font-semibold text-[var(--color-bg)] shadow-[var(--shadow-md)] transition-all hover:-translate-y-0.5 hover:bg-[#e64508]"
                 >
-                  neuraedge@zohomail.in
+                  {EMAIL}
                   <span aria-hidden>→</span>
                 </a>
                 <a
-                  href="#"
+                  href={BOOK_CALL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl border border-[rgba(247,244,236,0.18)] bg-transparent px-[22px] py-3.5 text-sm font-semibold text-[var(--color-bg)] transition-all hover:-translate-y-0.5 hover:border-[rgba(247,244,236,0.4)] hover:bg-[rgba(247,244,236,0.04)]"
                 >
                   Book a 20-min call
                 </a>
               </div>
               <div className="mt-10 text-[12px] leading-[1.8] text-[rgba(247,244,236,0.45)]">
-                Or DM on{' '}
-                <a className="text-[var(--color-accent)] hover:underline" href="#">LinkedIn</a> ·{' '}
-                <a className="text-[var(--color-accent)] hover:underline" href="#">X</a> ·{' '}
-                <a className="text-[var(--color-accent)] hover:underline" href="#">WhatsApp</a>
+                Or reach us on{' '}
+                <a
+                  className="text-[var(--color-accent)] hover:underline"
+                  href={social.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp
+                </a>
+                {' '}·{' '}
+                <a className="text-[var(--color-accent)] hover:underline" href={social.email}>
+                  Email
+                </a>
               </div>
             </div>
           </div>

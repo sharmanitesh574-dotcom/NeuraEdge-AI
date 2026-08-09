@@ -1,7 +1,6 @@
 import { Fragment } from 'react';
 import { Reveal } from './reveal';
 import { SectionHead } from './section-head';
-import { ArrowUpRight } from 'lucide-react';
 
 const groups = [
   {
@@ -108,7 +107,7 @@ export function CaseStudy() {
                       Tool
                     </th>
                     <th className="mono border-b border-[var(--color-line)] py-3.5 px-4 text-right text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--color-ink-3)]">
-                      Launch
+                      Status
                     </th>
                   </tr>
                 </thead>
@@ -131,13 +130,12 @@ export function CaseStudy() {
                             {tool}
                           </td>
                           <td className="border-b border-[var(--color-line)] px-4 py-3.5 text-right">
-                            <a
-                              href="#"
-                              className="mono inline-flex items-center gap-1.5 rounded-[7px] border border-[var(--color-line-2)] bg-[var(--color-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ink)] transition-all hover:-translate-y-px hover:border-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--color-bg)]"
+                            <span
+                              className="mono inline-flex items-center gap-1.5 rounded-[7px] border border-[rgba(21,160,107,0.25)] bg-[rgba(21,160,107,0.08)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-success)]"
+                              title="Internal client tool — NDA"
                             >
-                              Open
-                              <ArrowUpRight className="h-3 w-3" />
-                            </a>
+                              Live · NDA
+                            </span>
                           </td>
                         </tr>
                       ))}

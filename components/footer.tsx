@@ -1,4 +1,35 @@
 import { BrandLockup } from './brand-mark';
+import { BOOK_CALL_URL, EMAIL, social } from '@/lib/site';
+
+const columns = [
+  {
+    title: 'Services',
+    links: [
+      { label: 'Dashboards', href: '#services' },
+      { label: 'Forecasting', href: '#services' },
+      { label: 'Ad Automation', href: '#agent' },
+      { label: 'Margin Engines', href: '#services' },
+      { label: 'Weekly Reports', href: '#services' },
+    ],
+  },
+  {
+    title: 'Work',
+    links: [
+      { label: 'Operations Control', href: '#work' },
+      { label: 'Projection Engine', href: '#work' },
+      { label: 'Ad Pilot', href: '#agent' },
+      { label: 'Margin Engines', href: '#work' },
+    ],
+  },
+  {
+    title: 'Contact',
+    links: [
+      { label: EMAIL, href: social.email },
+      { label: 'WhatsApp', href: social.whatsapp, external: true },
+      { label: 'Book a call', href: BOOK_CALL_URL, external: true },
+    ],
+  },
+] as const;
 
 export function Footer() {
   return (
@@ -13,48 +44,39 @@ export function Footer() {
             </p>
             <div className="flex gap-2">
               {[
-                ['in', 'LinkedIn'],
-                ['𝕏', 'X / Twitter'],
-                ['gh', 'GitHub'],
-                ['@', 'Email'],
-              ].map(([label, aria]) => (
+                { label: '@', aria: 'Email', href: social.email },
+                { label: 'wa', aria: 'WhatsApp', href: social.whatsapp, external: true },
+              ].map((item) => (
                 <a
-                  key={aria}
-                  href={aria === 'Email' ? 'mailto:neuraedge@zohomail.in' : '#'}
-                  aria-label={aria}
+                  key={item.aria}
+                  href={item.href}
+                  aria-label={item.aria}
+                  {...('external' in item && item.external
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
                   className="grid h-9 w-9 place-items-center rounded-[10px] border border-[var(--color-line)] bg-[var(--color-surface)] text-sm font-semibold text-[var(--color-ink-2)] transition-all hover:-translate-y-0.5 hover:border-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--color-bg)]"
                 >
-                  {label}
+                  {item.label}
                 </a>
               ))}
             </div>
           </div>
 
-          {[
-            {
-              title: 'Services',
-              links: ['Dashboards', 'Forecasting', 'Ad Automation', 'Margin Engines', 'Weekly Reports'],
-            },
-            {
-              title: 'Work',
-              links: ['Operations Control', 'Projection Engine', 'Ad Pilot', 'Margin Engines'],
-            },
-            {
-              title: 'Contact',
-              links: ['neuraedge@zohomail.in', 'LinkedIn', 'X / Twitter', 'WhatsApp'],
-            },
-          ].map((col) => (
+          {columns.map((col) => (
             <div key={col.title}>
               <h5 className="mono mb-5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--color-ink-3)]">
                 {col.title}
               </h5>
               {col.links.map((link) => (
                 <a
-                  key={link}
-                  href={link.includes('@') ? `mailto:${link}` : '#'}
+                  key={link.label}
+                  href={link.href}
+                  {...('external' in link && link.external
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
                   className="mb-3 block text-sm text-[var(--color-ink-2)] transition-colors hover:text-[var(--color-accent)]"
                 >
-                  {link}
+                  {link.label}
                 </a>
               ))}
             </div>

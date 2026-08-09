@@ -81,7 +81,7 @@ export function Services() {
           {services.map((s, i) => {
             const a = accentStyles[s.accent];
             return (
-              <Reveal key={s.num} delay={(i % 3) * 0.08} as="article">
+              <Reveal key={s.num} delay={(i % 3) * 0.08}>
                 <article
                   className={`group relative h-full overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-line)] bg-[var(--color-surface)] p-9 px-8 shadow-[var(--shadow-sm)] transition-all duration-300 hover:-translate-y-1.5 ${a.glow} ${a.border}`}
                 >

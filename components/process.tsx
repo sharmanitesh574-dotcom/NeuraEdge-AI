@@ -20,7 +20,7 @@ export function Process() {
 
         <div className="grid grid-cols-4 gap-4 max-lg:grid-cols-2 max-md:grid-cols-1">
           {steps.map((s, i) => (
-            <Reveal key={s.num} delay={i * 0.08} as="article">
+            <Reveal key={s.num} delay={i * 0.08}>
               <article className="h-full rounded-[var(--radius-md)] border border-[var(--color-line)] bg-[var(--color-surface)] p-8 px-7 shadow-[var(--shadow-sm)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]">
                 <div className="serif mb-5 text-[64px] font-normal italic leading-[0.9] text-[var(--color-accent)]">
                   {s.num}

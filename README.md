@@ -10,7 +10,7 @@ Production website for [neuraedge.ai](https://neuraedge.ai) — an AI agency fou
 - **Tailwind CSS v4** (config-less, CSS-first theming)
 - **Motion** (formerly Framer Motion) for scroll-reveal + count-up
 - **Lucide React** for icons
-- **Inter + Instrument Serif + JetBrains Mono** via Google Fonts
+- **Geist + Fraunces + JetBrains Mono** via `next/font`
 - **Vercel** deployment
 
 ## Local development
@@ -82,7 +82,7 @@ After deploying:
 - **Senior team:** Tushar Mali, Vikas Pandey
 - **Mission:** Solving every business problem through AI intelligence.
 - **Palette:** `#f7f4ec` cream · `#0b0b0d` ink · `#ff4f0a` accent
-- **Typography:** Inter / Instrument Serif italic / JetBrains Mono
+- **Typography:** Geist / Fraunces italic / JetBrains Mono
 
 ## License
 

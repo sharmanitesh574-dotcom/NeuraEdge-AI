@@ -7,7 +7,7 @@ const blocks = [
     items: [
       ['Next.js 16', 'App router, Server Components'],
       ['React 19 + TypeScript', 'Strict mode, no any\'s'],
-      ['Tailwind v4 + shadcn/ui', 'Design-system speed'],
+      ['Tailwind CSS v4', 'Design-system speed'],
       ['React Native (Expo)', 'When tools need to be mobile'],
       ['Motion (Framer)', 'Animations done right'],
     ],
