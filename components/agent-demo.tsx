@@ -56,7 +56,7 @@ export function AgentDemo() {
 
       <div className="relative z-10 mx-auto max-w-[1240px] px-8 max-md:px-5">
         <SectionHead
-          tag="Live · See it think"
+          tag="Preview · See it think"
           title={
             <>
               Tools that <span className="serif text-[var(--color-accent)] font-normal">reason</span>, not just report.
@@ -233,13 +233,19 @@ export function AgentDemo() {
                         </div>
                       </div>
                       <div className="flex gap-2">
-                        <button className="mono inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-ink)] transition-all hover:-translate-y-px hover:bg-[#ff6629]">
+                        <span
+                          className="mono inline-flex cursor-default items-center gap-1.5 rounded-lg bg-[var(--color-accent)]/80 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-ink)] opacity-90"
+                          title="Preview only — actions run inside the live Ad Pilot"
+                        >
                           Apply
                           <ArrowRight className="h-3 w-3" strokeWidth={3} />
-                        </button>
-                        <button className="mono rounded-lg border border-[rgba(247,244,236,0.15)] bg-transparent px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.08em] text-[rgba(247,244,236,0.8)] transition-all hover:border-[rgba(247,244,236,0.3)]">
+                        </span>
+                        <span
+                          className="mono cursor-default rounded-lg border border-[rgba(247,244,236,0.15)] bg-transparent px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.08em] text-[rgba(247,244,236,0.55)]"
+                          title="Preview only — actions run inside the live Ad Pilot"
+                        >
                           Dry-run
-                        </button>
+                        </span>
                       </div>
                     </div>
                   </Stream>

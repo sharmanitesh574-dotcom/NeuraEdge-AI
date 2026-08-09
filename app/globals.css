@@ -162,14 +162,14 @@ main, nav, footer { position: relative; z-index: 1; }
 .pulse-dot { animation: pulse-dot 1.8s infinite; }
 
 @keyframes float-slow {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-20px) rotate(2deg); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
 }
 .float-slow { animation: float-slow 6s ease-in-out infinite; }
 
 @keyframes float-slower {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-14px) rotate(-1.5deg); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
 }
 .float-slower { animation: float-slower 8s ease-in-out infinite; }
 

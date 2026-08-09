@@ -167,7 +167,7 @@ export function ToolGallery() {
           {tools.map((t, i) => {
             const g = glowStyles[t.glow];
             return (
-              <Reveal key={t.title} delay={i * 0.08} as="article">
+              <Reveal key={t.title} delay={i * 0.08}>
                 <article
                   className={`group flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-line)] bg-[var(--color-surface)] shadow-[var(--shadow-sm)] transition-all duration-300 hover:-translate-y-2 ${g.shadow} ${g.border}`}
                 >

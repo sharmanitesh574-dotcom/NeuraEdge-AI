@@ -49,7 +49,7 @@ export function Team() {
 
         <div className="grid grid-cols-3 items-stretch gap-5 max-lg:grid-cols-2 max-md:grid-cols-1">
           {members.map((m, i) => (
-            <Reveal key={m.initials} delay={i * 0.08} as="article">
+            <Reveal key={m.initials} delay={i * 0.08}>
               <article
                 className={`relative flex h-full flex-col overflow-hidden rounded-[var(--radius-xl)] border p-10 px-8 transition-all duration-200 hover:-translate-y-1.5 ${
                   m.featured

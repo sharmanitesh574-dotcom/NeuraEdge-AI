@@ -3,6 +3,7 @@ import { Geist, Fraunces, JetBrains_Mono } from 'next/font/google';
 import { ContactPanel } from '@/components/contact-panel';
 import { SmoothScroll } from '@/components/smooth-scroll';
 import { ScrollProgress } from '@/components/scroll-progress';
+import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
 const geist = Geist({
@@ -28,6 +29,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Neuraedge.AI — AI-engineered tools that kill manual work',
     template: '%s · Neuraedge.AI',
@@ -41,9 +43,11 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Nitesh Sharma' }],
   creator: 'Nitesh Sharma',
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'en_IN',
+    url: SITE_URL,
     title: 'Neuraedge.AI — AI-engineered tools that kill manual work',
     description: 'Dashboards, forecasts, ad automation, margin engines and weekly reports for ecommerce operators. Built with Claude. Shipped in weeks.',
     siteName: 'Neuraedge.AI',

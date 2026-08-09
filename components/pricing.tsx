@@ -63,7 +63,7 @@ export function Pricing() {
 
         <div className="grid grid-cols-3 items-stretch gap-5 max-lg:grid-cols-1 max-lg:max-w-[520px] max-lg:mx-auto">
           {tiers.map((t, i) => (
-            <Reveal key={t.title} delay={i * 0.08} as="article">
+            <Reveal key={t.title} delay={i * 0.08}>
               <article
                 className={`relative flex h-full flex-col rounded-[var(--radius-xl)] border p-10 px-8 transition-all duration-200 hover:-translate-y-1 ${
                   t.featured

@@ -1,11 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { MessageCircle, X, MessageSquare, Mail, ArrowRight } from 'lucide-react';
-
-const WHATSAPP_NUMBER = '919324575633';
-const EMAIL = 'neuraedge@zohomail.in';
+import { buildMailtoUrl, buildWhatsAppUrl } from '@/lib/site';
 
 const QUICK_CHIPS = [
   'Senior team',
@@ -14,29 +12,55 @@ const QUICK_CHIPS = [
   'Replies same day',
 ];
 
-function buildWhatsAppUrl(message: string) {
-  const base = `Hi Nitesh — I'm on neuraedge.ai.`;
-  const body = message.trim() ? `${base}\n\n${message.trim()}` : base;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(body)}`;
-}
-
-function buildMailtoUrl(message: string) {
-  const subject = 'Neuraedge — project enquiry';
-  const body = message.trim()
-    ? `Hi Nitesh,\n\n${message.trim()}\n\n— from neuraedge.ai`
-    : `Hi Nitesh,\n\nI saw your site and wanted to reach out.\n\n— from neuraedge.ai`;
-  return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
 export function ContactPanel() {
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState('');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const previouslyFocused = useRef<HTMLElement | null>(null);
+  const titleId = useId();
 
   useEffect(() => {
-    if (open) {
-      setTimeout(() => textareaRef.current?.focus(), 250);
-    }
+    if (!open) return;
+
+    previouslyFocused.current = document.activeElement as HTMLElement | null;
+    const t = window.setTimeout(() => textareaRef.current?.focus(), 250);
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (e.key !== 'Tab') return;
+
+      const panel = document.getElementById('contact-panel-dialog');
+      if (!panel) return;
+      const focusable = panel.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      window.clearTimeout(t);
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+      previouslyFocused.current?.focus?.();
+    };
   }, [open]);
 
   return (
@@ -68,13 +92,15 @@ export function ContactPanel() {
       <AnimatePresence>
         {open && (
           <motion.div
+            id="contact-panel-dialog"
             initial={{ opacity: 0, y: 20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.96 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             className="fixed bottom-6 right-6 z-[60] flex w-[400px] flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-line)] bg-[var(--color-surface)] shadow-[var(--shadow-xl)] max-md:bottom-0 max-md:right-0 max-md:h-[100dvh] max-md:w-full max-md:rounded-none"
             role="dialog"
-            aria-label="Contact Neuraedge"
+            aria-modal="true"
+            aria-labelledby={titleId}
           >
             {/* Header */}
             <div className="flex items-start justify-between border-b border-[rgba(247,244,236,0.06)] bg-[var(--color-ink)] px-6 py-5 text-[var(--color-bg)]">
@@ -84,7 +110,10 @@ export function ContactPanel() {
                   <span className="pulse-dot absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[var(--color-success)] ring-2 ring-[var(--color-ink)]" />
                 </div>
                 <div>
-                  <div className="font-display text-[19px] font-bold leading-[1.1] tracking-[-0.02em]">
+                  <div
+                    id={titleId}
+                    className="font-display text-[19px] font-bold leading-[1.1] tracking-[-0.02em]"
+                  >
                     Talk to Neuraedge
                   </div>
                   <div className="mt-1 text-[12px] leading-[1.45] text-[rgba(247,244,236,0.55)]">
@@ -93,6 +122,8 @@ export function ContactPanel() {
                 </div>
               </div>
               <button
+                ref={closeRef}
+                type="button"
                 onClick={() => setOpen(false)}
                 className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[rgba(247,244,236,0.7)] transition-all hover:bg-[rgba(247,244,236,0.08)] hover:text-[var(--color-bg)]"
                 aria-label="Close"
